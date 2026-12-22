@@ -57,4 +57,42 @@ restartBtn.addEventListener("click", () => {
   setChapter(1);
 });
 
+const copyRow = document.getElementById("copyRow");
+const copyReplyBtn = document.getElementById("copyReplyBtn");
+const copyFeedback = document.getElementById("copyFeedback");
+
+let lastChoiceText = "";
+
+function revealCopy(choiceText) {
+  lastChoiceText = choiceText;
+  copyFeedback.textContent = "";
+  copyRow.classList.remove("hidden");
+}
+
+yesBtn.addEventListener("click", () => {
+  replyBox.textContent =
+    "Tu viens de me rendre vraiment heureux, Wendy. Bienvenue dans notre histoire.";
+  revealCopy("Oui, je veux qu'on soit en couple.");
+});
+
+thinkBtn.addEventListener("click", () => {
+  replyBox.textContent =
+    "Pas de pression. Prends le temps qu'il te faut — ma sincérité, elle, ne bouge pas.";
+  revealCopy("Laisse-moi un peu de temps pour réfléchir.");
+});
+
+copyReplyBtn.addEventListener("click", async () => {
+  if (!lastChoiceText) return;
+  try {
+    await navigator.clipboard.writeText(lastChoiceText);
+    copyFeedback.textContent = "Réponse copiée — tu peux me l'envoyer.";
+  } catch {
+    copyFeedback.textContent = "Copie auto indisponible, fais une capture d'écran.";
+  }
+});
+
+// Dans restartBtn, ajoute aussi :
+// lastChoiceText = "";
+// copyFeedback.textContent = "";
+// copyRow.classList.add("hidden");
 
