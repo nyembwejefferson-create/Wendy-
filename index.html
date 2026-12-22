@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour toi, Wendy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ww.css" />
+</head>
+<body>
+  <div class="aura"></div>
+  <div class="top-progress"><span id="progressFill"></span></div>
+
+  <main class="stage">
+    <!-- CHAPITRE 1 : OUVERTURE -->
+    <section class="chapter active" id="chapter1">
+      <p class="kicker">01 / UNE VÉRITÉ À HAUTE VOIX</p>
+      <h1 class="name">Wendy</h1>
+      <p class="lead">
+        Il y a des mots qu'on garde trop longtemps dans le silence,
+        jusqu'au jour où le cœur refuse de se taire.
+      </p>
+      <button class="btn" id="toChapter2" type="button">Lire ma déclaration</button>
+    </section>
+
+    <!-- CHAPITRE 2 : DÉCLARATION -->
+    <section class="chapter" id="chapter2">
+      <p class="kicker">02 / CE QUE TU REPRÉSENTES</p>
+      <div class="paper">
+        <p class="typed-line" id="typedLine"></p>
+
+        <p>
+          Wendy, depuis que tu es dans mes pensées, rien n'a tout à fait
+          la même saveur. J'aime ta présence, ta façon d'exister,
+          les discussions qui s'étirent et ce calme que tu laisses quand tu pars.
+        </p>
+
+        <p>
+          Je ne te promets pas une histoire parfaite ni des jours sans nuages.
+          Je te promets de l'honnêteté, de l'écoute, du respect, et l'envie
+          réelle de construire quelque chose de vrai avec toi.
+        </p>
+
+        <p>
+          J'ai arrêté de me mentir : je t'aime, et je ne veux plus te regarder
+          comme une simple possibilité.
+        </p>
+      </div>
+      <button class="btn" id="toChapter3" type="button">La question</button>
+    </section>
+
+    <!-- CHAPITRE 3 : LA DEMANDE -->
+    <section class="chapter" id="chapter3">
+      <p class="kicker">03 / MA QUESTION</p>
+      <h2 class="proposal-title">Wendy, tu veux qu'on soit en couple ?</h2>
+      <p class="proposal-sub">
+        Qu'on écrive notre histoire ensemble, au grand jour, à notre rythme.
+      </p>
+
+      <div class="actions">
+        <button class="btn primary" id="yesBtn" type="button">Oui, je le veux</button>
+        <button class="btn ghost" id="thinkBtn" type="button">Laisse-moi un peu de temps</button>
+      </div>
+
+      <p class="reply-box" id="replyBox" aria-live="polite"></p>
+
+      <button class="link-btn" id="restartBtn" type="button">Relire depuis le début</button>
+    </section>
+  </main>
+
+  <script src="ww.js"></script>
+</body>
+</html>
+

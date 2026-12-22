@@ -1,0 +1,213 @@
+:root {
+  --bg: #070609;
+  --panel: rgba(255, 255, 255, 0.04);
+  --border: rgba(226, 192, 120, 0.28);
+  --gold: #e2c078;
+  --rose: #9f294d;
+  --text: #f6f1ec;
+  --muted: #c7b8c0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(159, 41, 77, 0.22), transparent 48%),
+    radial-gradient(circle at 80% 85%, rgba(226, 192, 120, 0.12), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 36px 20px;
+  overflow-x: hidden;
+}
+
+.aura {
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 192, 120, 0.14), transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 10;
+}
+
+#progressFill {
+  display: block;
+  width: 33.33%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  transition: width 0.6s ease;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+}
+
+.chapter {
+  grid-area: 1 / 1;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.chapter.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.kicker {
+  font-size: 10px;
+  letter-spacing: 3.5px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.name {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(58px, 16vw, 88px);
+  font-weight: 400;
+  color: #fff6e6;
+  text-shadow: 0 0 32px rgba(226, 192, 120, 0.35);
+  margin-bottom: 14px;
+}
+
+.lead {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 410px;
+  margin: 0 auto 30px;
+}
+
+.paper {
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 24px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  margin-bottom: 26px;
+}
+
+.typed-line {
+  font-family: "Great Vibes", cursive;
+  font-size: 38px;
+  color: var(--gold);
+  margin-bottom: 14px;
+  min-height: 46px;
+}
+
+.paper p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.paper p:last-child {
+  margin-bottom: 0;
+}
+
+.proposal-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(32px, 8vw, 44px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff6e6;
+  margin-bottom: 14px;
+}
+
+.proposal-sub {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, var(--rose), #5a132a);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(226, 192, 120, 0.22);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #d7b269, #9f294d);
+  color: #13070c;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--gold);
+}
+
+.reply-box {
+  margin-top: 24px;
+  min-height: 54px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.6;
+  color: #ffe8c2;
+}
+
+.link-btn {
+  margin-top: 18px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+
